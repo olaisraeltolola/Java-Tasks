@@ -2,38 +2,25 @@ import java.util.Scanner;
 
 public class SevenSegmentDisplayArraysFunction{
 
-	Scanner input = new Scanner(System.in);	
+	Scanner input = new Scanner(System.in);
 
-	private static char[][] displayArray = {
-		{' ',' ',' ',' '},
-		{' ',' ',' ',' '},
-		{' ',' ',' ',' '},
-		{' ',' ',' ',' '},
-		{' ',' ',' ',' '},
-	};
-
-
-	public static void displayNumber(){
+	public static void displayNumber(char[][] displayArray){
 
 		for (int arrayRow = 0; arrayRow < 5; arrayRow++){
 			for (int arrayColumn = 0; arrayColumn < 4; arrayColumn++){
 
 				System.out.print(displayArray[arrayRow][arrayColumn] + " ");
-
-
 			}
 			System.out.println();
 		}
 
 	}
 
-	public static void resetDisplay(){
+	public static void resetDisplay(char[][] displayArray){
 		for (int arrayRow = 0; arrayRow < 5; arrayRow++){
 			for (int arrayColumn = 0; arrayColumn < 4; arrayColumn++){
 
 				displayArray[arrayRow][arrayColumn] = ' ';
-
-
 			}
 		}
 
@@ -116,25 +103,11 @@ public class SevenSegmentDisplayArraysFunction{
 		for (int arrayIndex = 0; arrayIndex < 3; arrayIndex++){
 			displayArray[arrayIndex][0] = '#';
 		}
-
 	}
 
-	public static void displaySeventhSegment(char[][] displayArray){
-		for (int arrayIndex = 0; arrayIndex < 4; arrayIndex++){
+	public static void displaySeventhSegment(char[][] displayArray) {
+		for (int arrayIndex = 0; arrayIndex < 4; arrayIndex++) {
 			displayArray[2][arrayIndex] = '#';
 		}
-
 	}
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -1,3 +1,4 @@
+package littleLoops;
 public class SquaresOfNumbersFromOneToTen{
 
 	public static void main(String[] args){

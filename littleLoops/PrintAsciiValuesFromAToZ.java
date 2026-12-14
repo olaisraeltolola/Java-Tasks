@@ -1,3 +1,4 @@
+package littleLoops;
 public class PrintAsciiValuesFromAToZ{
 
 	public static void main(String[] args){

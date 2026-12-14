@@ -1,5 +1,13 @@
 import java.util.Scanner;
 public class SevenSegmentDisplayArrays{
+	
+	private static char[][] displayArray = {
+			{' ',' ',' ',' '},
+			{' ',' ',' ',' '},
+			{' ',' ',' ',' '},
+			{' ',' ',' ',' '},
+			{' ',' ',' ',' '},
+	};
 
 	public static void main(String[] args){
 		Scanner input = new Scanner(System.in);
@@ -8,17 +16,17 @@ public class SevenSegmentDisplayArrays{
 
 		while(repeat){
 
-			SevenSegmentDisplayArraysFunction.resetDisplay();
+			SevenSegmentDisplayArraysFunction.resetDisplay(displayArray);
 
 			System.out.println("Enter an 8-bit binary number: ");
 			String binaryNumber = input.next();
 
-			if (SevenSegmentDisplayArraysFunction.isValid(binaryNumber) == true && SevenSegmentDisplayArraysFunction.isBinary(binaryNumber) == true){
+			if (SevenSegmentDisplayArraysFunction.isValid(binaryNumber) && SevenSegmentDisplayArraysFunction.isBinary(binaryNumber)){
 
 
 
-				if (SevenSegmentDisplayArraysFunction.isOn(binaryNumber) == false){
-					SevenSegmentDisplayArraysFunction.displayNumber();
+				if (!SevenSegmentDisplayArraysFunction.isOn(binaryNumber)){
+					SevenSegmentDisplayArraysFunction.displayNumber(displayArray);
 
 
 				} else {
@@ -79,7 +87,7 @@ public class SevenSegmentDisplayArrays{
 					}
 
 
-					SevenSegmentDisplayArraysFunction.displayNumber();
+					SevenSegmentDisplayArraysFunction.displayNumber(displayArray);
 				}
 
 			} else {

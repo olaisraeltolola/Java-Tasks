@@ -1,3 +1,4 @@
+package littleLoops;
 public class NumbersDivisibleByThreeBetweenOneAndThirty{
 
 	public static void main(String[] args){

@@ -1,1 +1,3 @@
-public class sortThis(int[] array)
+public class sortThis{
+
+}

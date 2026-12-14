@@ -1,3 +1,4 @@
+package littleLoops;
 import java.util.Scanner;
 public class SumOfFirstNNumbers{
 

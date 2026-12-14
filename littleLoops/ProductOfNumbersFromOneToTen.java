@@ -1,3 +1,4 @@
+package littleLoops;
 public class ProductOfNumbersFromOneToTen{
 
 	public static void main(String[] args){
