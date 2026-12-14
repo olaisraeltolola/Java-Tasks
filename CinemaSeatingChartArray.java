@@ -17,9 +17,33 @@ public class CinemaSeatingChartArray{
 			int seatNumber = input.nextInt();
 
 
-			CinemaSeatingChartArrayFunctions.getSeatPosition(rowNumber, seatNumber);
+			String positionsMenu = """
 
-			CinemaSeatingChartArrayFunctions.displaySeatingArrangement(rowNumber, seatNumber);
+
+Choose to see the available seats:
+1. Row available seats
+2. Column available seats
+""";
+
+			System.out.println(positionsMenu);
+			String positionChoice = input.next();
+
+			switch (positionChoice){
+				case "1" -> {
+					CinemaSeatingChartArrayFunctions.getSeatRowPosition(rowNumber, seatNumber);
+
+					CinemaSeatingChartArrayFunctions.displayRowSeatingArrangement(rowNumber, seatNumber);
+				}
+
+				case "2" -> {
+					CinemaSeatingChartArrayFunctions.getSeatColumnPosition(rowNumber, seatNumber);
+
+					CinemaSeatingChartArrayFunctions.displayColumnSeatingArrangement(rowNumber, seatNumber);
+				}
+
+			}
+
+			
 
 			System.out.println("Would you like to reserve another seat? (yes or no)");
 			response = input.next();

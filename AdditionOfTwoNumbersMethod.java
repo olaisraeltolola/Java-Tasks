@@ -1,16 +1,16 @@
 public class AdditionOfTwoNumbersMethod{
 	public static void main(String[] args){
-
+		//System.out.println(AdditionOfTwoNumbersMethod.add(2,3));
 
 	}
 
-	public static int Addition(int numberOne, int numberTwo){
+	public int add(int numberOne, int numberTwo){
 
-		int addNumbers = 0;
+		int total = 0;
 
-		addNumbers = numberOne + numberTwo;
+		total = numberOne + numberTwo;
 
-		return addNumbers;
+		return total;
 
 	}
 }
