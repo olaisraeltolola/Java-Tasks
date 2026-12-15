@@ -28,8 +28,7 @@ public class CinemaSeatingChartArrayFunctions{
 			System.out.println();
 		}
 	}
-
-
+	
 	public static void displayColumnSeatingArrangement(){
 		for (int arrayRow = 0; arrayRow < 5; arrayRow++){
 			System.out.print("Column "+ (arrayRow + 1) + ": ");
@@ -43,9 +42,7 @@ public class CinemaSeatingChartArrayFunctions{
 			System.out.println();
 		}
 	}
-
-
-
+	
 	public static void getSeatRowPosition(int rowNumber, int seatNumber) {
 		cinemaRowArray[rowNumber - 1][seatNumber - 1] = 'X';
 	}

@@ -11,7 +11,7 @@ public class CinemaSeatingChartArray{
 Choose an option:
 1. Check seat availability
 2. Select a seat
-3. Check Whole Seat Availability
+3. Check Seat Status
 4. Cancel Reservation
 5. Exit
 
@@ -113,10 +113,10 @@ Choose an option:
 							System.out.println("Enter column number:");
 							int columnNumber = input.nextInt();
 							
-							while (!CinemaSeatingChartArrayFunctions.validateRow(columnNumber)) {
-								System.out.println("Please enter a valid row");
+							while (!CinemaSeatingChartArrayFunctions.validateColumn(columnNumber)) {
+								System.out.println("Please enter a valid column");
 								
-								System.out.println("Enter row number:");
+								System.out.println("Enter column number:");
 								columnNumber = input.nextInt();
 							}
 							CinemaSeatingChartArrayFunctions.checkColumn(columnNumber);
