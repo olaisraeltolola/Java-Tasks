@@ -1,3 +1,5 @@
+package CinemaSeatingChart;
+
 import java.util.Scanner;
 public class CinemaSeatingChartArray{
 

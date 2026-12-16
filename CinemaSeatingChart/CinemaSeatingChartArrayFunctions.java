@@ -1,3 +1,5 @@
+package CinemaSeatingChart;
+
 public class CinemaSeatingChartArrayFunctions{
 
 	private static char[][] cinemaRowArray = {

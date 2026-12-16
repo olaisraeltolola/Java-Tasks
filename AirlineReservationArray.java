@@ -11,7 +11,12 @@ public class AirlineReservationArray{
 					Choose an option:
 					1. Reserve a seat
 					2. Check Seat Availability
-					3. Exit
+					3. Display Available Seats
+					4. Check Seat Status
+					5. Cancel Reservation
+					6. Display Availability By Row
+					7. Reserve seat by name
+					8. Exit
 					""";
 			
 			System.out.println(menu);
@@ -33,6 +38,26 @@ public class AirlineReservationArray{
 						
 						System.out.println("Enter a seat letter:");
 						char seatLetter = input.next().charAt(0);
+						
+						while (!AirlineReservationArrayFunctions.validateRow(rowNumber) || !AirlineReservationArrayFunctions.validateColumn(seatLetter)){
+							System.out.println("Please enter a valid seat position");
+							
+							System.out.println("Enter a row number: ");
+							rowNumber = input.nextInt();
+							
+							System.out.println("Enter a seat letter: ");
+							seatLetter = input.next().charAt(0);
+						}
+						
+						while (!AirlineReservationArrayFunctions.isSeatRowEmpty(rowNumber - 1 , seatLetter)) {
+							System.out.println("Sorry, seat " + rowNumber + seatLetter + " is already reserved");
+							
+							System.out.println("Enter a row number: ");
+							rowNumber = input.nextInt();
+							
+							System.out.println("Enter a seat number: ");
+							seatLetter = input.next().charAt(0);
+						}
 						
 						System.out.println();
 						System.out.println("Seat " + rowNumber + seatLetter + " has been reserved");
@@ -87,9 +112,43 @@ public class AirlineReservationArray{
 						}
 					}
 				}
-				
 				case "3" -> {
+					String availableSeats = AirlineReservationArrayFunctions.checkAvailableSeats();
+					System.out.println("Available seats: " + availableSeats);
+				}
+				
+				case "4" -> {
+					AirlineReservationArrayFunctions.checkSeatStatus();
+				}
+				
+				case "5" -> {
+					System.out.println("Enter a row number: ");
+					int rowNumber = input.nextInt();
+					
+					System.out.println("Enter a seat letter: ");
+					char seatLetter = input.next().charAt(0);
+					
+					AirlineReservationArrayFunctions.cancelReservation(rowNumber, seatLetter);
+					
+					AirlineReservationArrayFunctions.displayAirfrontArray();
+					System.out.println();
+					System.out.println("Reservation for seat " + rowNumber + seatLetter + " has been cancelled");
+				}
+				
+				case "6" -> {
+					AirlineReservationArrayFunctions.displayRowAvailability();
+				}
+				
+				case "7" -> {
+					AirlineReservationArrayFunctions.makeReservationByName();
+				}
+				
+				case "8" -> {
 					exit = false;
+				}
+				
+                default -> {
+					System.out.println("Please choose a valid option");
 				}
 			}
 		}
