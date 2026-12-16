@@ -32,9 +32,18 @@ public class Account {
         if (amount > 0) balance += amount;
     }
 
-    public void withdraw(int amount, int userPin) {
+    public void withdraw(int amount, int userPin){
+        if (amount > balance)
+            throw new InsufficientBalanceException("Insufficient balance");
+        
+        validatePin(userPin);
+        
         if (amount <= balance && amount > 0 && userPin == pin)
             balance -= amount;
     }
 
+    public void validatePin(int userPin){
+        if (userPin != pin)
+            throw new IncorrectPinException("Wrong pin, please try again");
+    }
 }

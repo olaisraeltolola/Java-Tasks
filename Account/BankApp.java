@@ -3,7 +3,7 @@ package Account;
 import java.util.Scanner;
 
 public class BankApp {
-    static void main() {
+    static void main(){
         Scanner input = new Scanner(System.in);
         Bank myBank = new Bank();
         boolean exit = true;
@@ -41,24 +41,25 @@ public class BankApp {
                 }
                 
                 case "2" -> {
+                    int userPin = 0;
+                    
                     System.out.println("Please enter your username");
                     String userName = input.nextLine();
                     
-                    System.out.println("Please enter your pin");
-                    int userPin = input.nextInt();
-                    input.nextLine();
-                    
                     Account foundAccount = myBank.findAccount(userName);
                     
-                    while (userPin != foundAccount.getPin()){
-                        System.out.println("Incorrect pin, please try again");
-                        System.out.println();
-                        
-                        System.out.println("Please enter your pin");
-                        userPin = input.nextInt();
-                        input.nextLine();
+                    while (userPin != foundAccount.getPin()) {
+                        try {
+                            System.out.println("Please enter your pin");
+                            userPin = input.nextInt();
+                            input.nextLine();
+                            
+                            foundAccount.validatePin(userPin);
+                            
+                        } catch (IncorrectPinException pin) {
+                            System.out.println(pin.getMessage());
+                        }
                     }
-                    
                     int balance = myBank.checkBalance(foundAccount);
                     System.out.println("Your balance is " + balance);
                 }
@@ -78,50 +79,56 @@ public class BankApp {
                 }
                 
                 case "4" -> {
+                    int userPin = 0;
+                    
                     System.out.println("Please enter your username");
                     String userName = input.nextLine();
-                    
-                    System.out.println("Please enter your pin");
-                    int userPin = input.nextInt();
-                    input.nextLine();
-                    
-                    Account foundAccount = myBank.findAccount(userName);
-                    
-                    while (userPin != foundAccount.getPin()){
-                        System.out.println("Incorrect pin, please try again");
-                        System.out.println();
-                        
-                        System.out.println("Please enter your pin");
-                        userPin = input.nextInt();
-                        input.nextLine();
-                    }
                     
                     System.out.println("How much do you want to withdraw?");
                     int amount = input.nextInt();
                     input.nextLine();
                     
-                    foundAccount.withdraw(amount, userPin);
+                    Account foundAccount = myBank.findAccount(userName);
                     
-                    System.out.println("You have successfully withdrawn " + amount);
+                    while (userPin != foundAccount.getPin()) {
+                        try {
+                            System.out.println("Please enter your pin");
+                            userPin = input.nextInt();
+                            input.nextLine();
+                            
+                            foundAccount.validatePin(userPin);
+                            
+                        } catch (IncorrectPinException pin) {
+                            System.out.println(pin.getMessage());
+                        }
+                    }
+                    
+                    try {
+                        foundAccount.withdraw(amount, userPin);
+                        System.out.println("You have successfully withdrawn " + amount);
+                    } catch (InsufficientBalanceException balance){
+                        System.out.println(balance.getMessage());
+                    }
                 }
                 
                 case "5" -> {
+                    int userPin = 0;
                     System.out.println("Please enter the sender's username");
                     String userName = input.nextLine();
                     
-                    System.out.println("Please enter the sender's pin");
-                    int userPin = input.nextInt();
-                    input.nextLine();
-                    
                     Account foundAccount = myBank.findAccount(userName);
                     
-                    while (userPin != foundAccount.getPin()){
-                        System.out.println("Incorrect pin, please try again");
-                        System.out.println();
-                        
-                        System.out.println("Please enter your pin");
-                        userPin = input.nextInt();
-                        input.nextLine();
+                    while (userPin != foundAccount.getPin()) {
+                        try {
+                            System.out.println("Please enter your pin");
+                            userPin = input.nextInt();
+                            input.nextLine();
+                            
+                            foundAccount.validatePin(userPin);
+                            
+                        } catch (IncorrectPinException pin) {
+                            System.out.println(pin.getMessage());
+                        }
                     }
                     
                     System.out.println("Please enter the receiver's account number");
@@ -131,9 +138,12 @@ public class BankApp {
                     int amount = input.nextInt();
                     input.nextLine();
                     
-                    myBank.transferMoney(userName, receiversAccountNumber, amount, userPin);
-                    
-                    System.out.println("Your money has been successfully transferred");
+                    try {
+                        myBank.transferMoney(userName, receiversAccountNumber, amount, userPin);
+                        System.out.println("Your money has been successfully transferred");
+                    } catch (InsufficientBalanceException balance){
+                        System.out.println(balance.getMessage());
+                    }
                 }
                 
                 case "6" -> {

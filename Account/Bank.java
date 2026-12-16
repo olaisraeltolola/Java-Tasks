@@ -68,7 +68,7 @@ public class Bank {
         }
     }
     
-    public void transferMoney(String senderName, String receiverAccount, int amount, int userPin) {
+    public void transferMoney(String senderName, String receiverAccount, int amount, int userPin){
         for (Account foundAccount: accounts){
             if (foundAccount.getUserName().equalsIgnoreCase(senderName)){
                 foundAccount.withdraw(amount, userPin);
