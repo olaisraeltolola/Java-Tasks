@@ -1,4 +1,4 @@
-package CinemaSeatingChart;
+package cinemaSeatingChart;
 
 import org.junit.jupiter.api.Test;
 

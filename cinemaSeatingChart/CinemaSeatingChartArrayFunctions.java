@@ -1,4 +1,4 @@
-package CinemaSeatingChart;
+package cinemaSeatingChart;
 
 public class CinemaSeatingChartArrayFunctions{
 

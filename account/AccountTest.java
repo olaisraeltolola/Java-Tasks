@@ -1,8 +1,9 @@
-package Account;
+package account;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class AccountTest {
     private Account tololaAccount;
@@ -16,6 +17,7 @@ public class AccountTest {
     public void testThatBalanceIsZeroWhenAccountIsCreated(){
         assertEquals(0, tololaAccount.getBalance());
     }
+    
     @Test
     public void testThatBalanceIs5kWhen5kIsDeposited(){
         assertEquals(0, tololaAccount.getBalance());
@@ -54,13 +56,12 @@ public class AccountTest {
     }
 
     @Test
-    public void testThatDeposit5k_withdraw10k_balanceIs5k(){
+    public void testThatDeposit5k_withdraw10k_balanceIs5k_insufficientBalanceExceptionIsThrown(){
         assertEquals(0, tololaAccount.getBalance());
         tololaAccount.deposit(5_000);
         assertEquals(5_000, tololaAccount.getBalance());
-
-        tololaAccount.withdraw(10_000, 1234);
-        assertEquals(5_000, tololaAccount.getBalance());
+        
+        assertThrows(InsufficientBalanceException.class, () -> tololaAccount.withdraw(10_000, 1234));
     }
 
     @Test
@@ -74,13 +75,12 @@ public class AccountTest {
     }
 
     @Test
-    public void testThatDeposit5k_withdraw2k_enterWrongPin_balanceIs5k(){
+    public void testThatDeposit5k_withdraw2k_enterWrongPin_balanceIs5k_incorrectPinExceptionIsThrown(){
         assertEquals(0, tololaAccount.getBalance());
         tololaAccount.deposit(5_000);
         assertEquals(5_000, tololaAccount.getBalance());
-
-        tololaAccount.withdraw(2_000, 2334);
-        assertEquals(5_000, tololaAccount.getBalance());
+        
+        assertThrows(IncorrectPinException.class, () -> tololaAccount.withdraw(2_000, 2334));
     }
 
 }

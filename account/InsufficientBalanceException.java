@@ -1,4 +1,4 @@
-package Account;
+package account;
 
 public class InsufficientBalanceException extends RuntimeException{
     public InsufficientBalanceException(String message){
